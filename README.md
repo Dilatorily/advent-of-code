@@ -4,7 +4,7 @@ Repository for my solutions for [Advent of Code](https://adventofcode.com).
 
 ## Prerequisites
 
-- [Node.js v24+](https://nodejs.org/) (with npm) - Supports TypeScript natively
+- [Node.js v26+](https://nodejs.org/) (with npm) - Supports TypeScript natively
 
 ## Authentication
 
