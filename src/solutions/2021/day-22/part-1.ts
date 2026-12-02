@@ -32,16 +32,17 @@ const reboot = (
   const region = initializeRegion(...boundaries);
 
   steps.forEach(({ power, x, y, z }) => {
-    for (let i = x[0]; i <= x[1]; i += 1) {
-      if (i >= boundaries[0][0] && i <= boundaries[0][1]) {
-        for (let j = y[0]; j <= y[1]; j += 1) {
-          if (j >= boundaries[1][0] && j <= boundaries[1][1]) {
-            for (let k = z[0]; k <= z[1]; k += 1) {
-              if (k >= boundaries[2][0] && k <= boundaries[2][1]) {
-                region[i][j][k] = power === 1;
-              }
-            }
-          }
+    const minimumX = Math.max(x[0], boundaries[0][0]);
+    const maximumX = Math.min(x[1], boundaries[0][1]);
+    const minimumY = Math.max(y[0], boundaries[1][0]);
+    const maximumY = Math.min(y[1], boundaries[1][1]);
+    const minimumZ = Math.max(z[0], boundaries[2][0]);
+    const maximumZ = Math.min(z[1], boundaries[2][1]);
+
+    for (let i = minimumX; i <= maximumX; i += 1) {
+      for (let j = minimumY; j <= maximumY; j += 1) {
+        for (let k = minimumZ; k <= maximumZ; k += 1) {
+          region[i][j][k] = power === 1;
         }
       }
     }

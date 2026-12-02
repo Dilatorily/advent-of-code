@@ -5,7 +5,7 @@ export const solution = (lines: string[]) => {
 
   let index = 1;
   while (index < Number.MAX_SAFE_INTEGER) {
-    if (crypto.createHash('md5').update(`${key}${index}`).digest('hex').startsWith('00000')) {
+    if (crypto.hash('md5', `${key}${index}`).startsWith('00000')) {
       break;
     }
 
