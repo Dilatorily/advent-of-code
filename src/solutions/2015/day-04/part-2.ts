@@ -1,16 +1,19 @@
-import crypto from 'node:crypto';
+import { Worker } from 'node:worker_threads';
 
 export const solution = (lines: string[]) => {
   const key = lines[0];
+  const workers = 4;
+  const indexes = new Int32Array(new SharedArrayBuffer(workers * 4));
 
-  let index = 1;
-  while (index < Number.MAX_SAFE_INTEGER) {
-    if (crypto.hash('md5', `${key}${index}`).startsWith('000000')) {
-      break;
-    }
-
-    index += 1;
+  for (let worker = 0; worker < workers; worker += 1) {
+    new Worker(new URL('./part-2.worker.ts', import.meta.url), {
+      workerData: { indexes, key, worker, workers },
+    });
   }
 
-  return index;
+  for (let worker = 0; worker < workers; worker += 1) {
+    Atomics.wait(indexes, worker, 0);
+  }
+
+  return Math.min(...indexes);
 };
